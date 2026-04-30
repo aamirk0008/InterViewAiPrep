@@ -1,0 +1,6 @@
+{
+  "name": "InterviewSphere",
+  "description": "Multimodal AI interview coach with oral mock tests and AI-driven performance feedback.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["AI Interview Proctoring", "Voice Analysis", "Performance Feedback"]
+}

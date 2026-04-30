@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and statistics.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "interviewCount": { "type": "integer" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Interview": {
+      "title": "Interview",
+      "description": "An interview mock session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "description": "Target job role" },
+        "experienceLevel": { "type": "string", "enum": ["Junior", "Intermediate", "Senior", "Lead"] },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "overallFeedback": { "type": "string" },
+        "score": { "type": "number" }
+      },
+      "required": ["userId", "role", "experienceLevel", "status", "createdAt"]
+    },
+    "Turn": {
+      "title": "Turn",
+      "description": "An exchange between proctor and candidate.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "feedback": {
+          "type": "object",
+          "properties": {
+            "clarity": { "type": "integer", "description": "1-10 balance" },
+            "conciseness": { "type": "integer" },
+            "confidence": { "type": "integer" },
+            "analysis": { "type": "string" }
+          }
+        }
+      },
+      "required": ["question", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User's private profile."
+    },
+    "/interviews/{interviewId}": {
+      "schema": "Interview",
+      "description": "Mock interview session."
+    },
+    "/interviews/{interviewId}/turns/{turnId}": {
+      "schema": "Turn",
+      "description": "Individual questions and answers within an interview."
+    }
+  }
+}
